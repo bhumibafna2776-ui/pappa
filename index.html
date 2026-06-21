@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Father's Day ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== CANVAS: Particle background ========== -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ========== MOUSE GLOW ========== -->
+  <div id="mouseGlow"></div>
+
+  <!-- ========== CONFETTI CONTAINER ========== -->
+  <div id="confettiContainer"></div>
+
+  <!-- ========== FLOATING HEARTS ========== -->
+  <div id="floatingHearts"></div>
+
+  <!-- ========== MUSIC CONTROL ========== -->
+  <button id="musicBtn" aria-label="Toggle background music">
+    <span id="musicIcon">♪</span>
+    <span id="musicLabel">Play Music</span>
+  </button>
+  <!--
+    🎵 MUSIC: To add your own background music, replace the src below:
+    <audio id="bgMusic" loop src="your-song.mp3"></audio>
+    Recommended: soft piano or acoustic guitar instrumental
+  -->
+  <audio id="bgMusic" loop>
+    <!-- Add your music file path here: src="path/to/music.mp3" -->
+  </audio>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section id="hero">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-content">
+      <p id="timeGreeting" class="greeting-tag"></p>
+      <h1 class="hero-title">
+        <span class="line-reveal">Happy</span>
+        <span class="line-reveal gold">Father's Day</span>
+        <span class="line-reveal heart-pulse">❤️</span>
+      </h1>
+      <p class="hero-sub line-reveal-sub">
+        Thank you for your love, guidance, and strength.
+      </p>
+      <div class="hero-divider"></div>
+      <p class="hero-tagline line-reveal-sub">
+        The man who made everything possible.
+      </p>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ========== TYPEWRITER MESSAGE SECTION ========== -->
+  <section id="typewriterSection" class="section">
+    <div class="section-inner">
+      <span class="section-eyebrow">A Message From the Heart</span>
+      <div class="typewriter-box glass-card">
+        <div class="quote-mark">&ldquo;</div>
+        <p id="typewriterText" class="typewriter-content"></p>
+        <div class="typewriter-cursor">|</div>
+        <div class="quote-mark close">&rdquo;</div>
+      </div>
+      <!--
+        ✏️ EDIT: Change the message below in script.js → typewriterMessages array
+      -->
+    </div>
+  </section>
+
+  <!-- ========== PHOTO GALLERY (Filmstrip / Cinematic Reveal) ========== -->
+  <section id="gallery" class="section">
+    <div class="section-inner">
+      <span class="section-eyebrow">Through the Years</span>
+      <h2 class="section-title">Moments Captured Forever</h2>
+      <p class="section-sub">Every photo tells a story of a great man.</p>
+    </div>
+    <div class="gallery-grid">
+      <!--
+        📸 PHOTOS: Replace the src="" attributes below with your father's photos.
+        Recommended size: at least 800×600px for best quality.
+        You can add or remove <div class="gallery-item"> blocks as needed.
+      -->
+      <div class="gallery-item reveal-item" data-tilt>
+        <div class="gallery-img-wrap">
+          <img src="https://placehold.co/800x600/1e2540/c9a84c?text=📸+Add+Photo+1" alt="Memory 1" loading="lazy" />
+          <div class="gallery-shine"></div>
+          <div class="gallery-overlay"><span>A Beautiful Memory</span></div>
+        </div>
+      </div>
+      <div class="gallery-item reveal-item tall" data-tilt>
+        <div class="gallery-img-wrap">
+          <img src="https://placehold.co/800x1000/1e2540/c9a84c?text=📸+Add+Photo+2" alt="Memory 2" loading="lazy" />
+          <div class="gallery-shine"></div>
+          <div class="gallery-overlay"><span>Cherished Moment</span></div>
+        </div>
+      </div>
+      <div class="gallery-item reveal-item" data-tilt>
+        <div class="gallery-img-wrap">
+          <img src="https://placehold.co/800x600/1e2540/c9a84c?text=📸+Add+Photo+3" alt="Memory 3" loading="lazy" />
+          <div class="gallery-shine"></div>
+          <div class="gallery-overlay"><span>Unforgettable Times</span></div>
+        </div>
+      </div>
+      <div class="gallery-item reveal-item wide" data-tilt>
+        <div class="gallery-img-wrap">
+          <img src="https://placehold.co/1200x600/1e2540/c9a84c?text=📸+Add+Photo+4" alt="Memory 4" loading="lazy" />
+          <div class="gallery-shine"></div>
+          <div class="gallery-overlay"><span>The Best of Times</span></div>
+        </div>
+      </div>
+      <div class="gallery-item reveal-item" data-tilt>
+        <div class="gallery-img-wrap">
+          <img src="https://placehold.co/800x600/1e2540/c9a84c?text=📸+Add+Photo+5" alt="Memory 5" loading="lazy" />
+          <div class="gallery-shine"></div>
+          <div class="gallery-overlay"><span>Pure Joy</span></div>
+        </div>
+      </div>
+      <div class="gallery-item reveal-item" data-tilt>
+        <div class="gallery-img-wrap">
+          <img src="https://placehold.co/800x600/1e2540/c9a84c?text=📸+Add+Photo+6" alt="Memory 6" loading="lazy" />
+          <div class="gallery-shine"></div>
+          <div class="gallery-overlay"><span>Together Always</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PHOTO CAROUSEL ========== -->
+  <section id="carouselSection" class="section">
+    <div class="section-inner">
+      <span class="section-eyebrow">Highlights Reel</span>
+      <h2 class="section-title">Our Favorite Frames</h2>
+    </div>
+    <div class="carousel-container">
+      <div class="carousel-track" id="carouselTrack">
+        <!--
+          📸 CAROUSEL: Add/replace these images with your father's photos.
+          Same as gallery — just update src="" values.
+        -->
+        <div class="carousel-slide">
+          <img src="https://placehold.co/900x500/0a0e1a/c9a84c?text=Slide+1+—+Add+Your+Photo" alt="Slide 1" />
+          <div class="slide-caption">Caption for this moment</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://placehold.co/900x500/0a0e1a/c9a84c?text=Slide+2+—+Add+Your+Photo" alt="Slide 2" />
+          <div class="slide-caption">Another beautiful memory</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://placehold.co/900x500/0a0e1a/c9a84c?text=Slide+3+—+Add+Your+Photo" alt="Slide 3" />
+          <div class="slide-caption">A day to remember</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://placehold.co/900x500/0a0e1a/c9a84c?text=Slide+4+—+Add+Your+Photo" alt="Slide 4" />
+          <div class="slide-caption">Always in my heart</div>
+        </div>
+      </div>
+      <button class="carousel-btn prev" id="prevBtn" aria-label="Previous slide">&#8592;</button>
+      <button class="carousel-btn next" id="nextBtn" aria-label="Next slide">&#8594;</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </section>
+
+  <!-- ========== REASONS I LOVE DAD ========== -->
+  <section id="reasons" class="section">
+    <div class="section-inner">
+      <span class="section-eyebrow">From the Bottom of My Heart</span>
+      <h2 class="section-title">Reasons Why I Love My Dad</h2>
+    </div>
+    <div class="reasons-grid">
+      <!--
+        ✏️ EDIT: Change the emoji, title, and description in each card below.
+        Add or remove cards as you wish.
+      -->
+      <div class="reason-card glass-card reveal-item">
+        <div class="reason-icon">🌟</div>
+        <h3>My Guiding Star</h3>
+        <p>You always showed me the right path, even when the world seemed uncertain. Your wisdom is my compass.</p>
+      </div>
+      <div class="reason-card glass-card reveal-item">
+        <div class="reason-icon">💪</div>
+        <h3>Strength Personified</h3>
+        <p>Through every storm and every struggle, you stood tall and taught me that strength comes from within.</p>
+      </div>
+      <div class="reason-card glass-card reveal-item">
+        <div class="reason-icon">😂</div>
+        <h3>My First Best Friend</h3>
+        <p>Your laugh is contagious, your jokes legendary. You made every ordinary moment into a memory.</p>
+      </div>
+      <div class="reason-card glass-card reveal-item">
+        <div class="reason-icon">🛡️</div>
+        <h3>My Safe Harbour</h3>
+        <p>Whenever the world was too much, your arms were the safest place. You are home to me.</p>
+      </div>
+      <div class="reason-card glass-card reveal-item">
+        <div class="reason-icon">📚</div>
+        <h3>Endless Wisdom</h3>
+        <p>Every lesson you taught me — big or small — has shaped who I am today. You are my greatest teacher.</p>
+      </div>
+      <div class="reason-card glass-card reveal-item">
+        <div class="reason-icon">❤️</div>
+        <h3>Unconditional Love</h3>
+        <p>No matter what, your love never wavered. It is the foundation everything in my life is built upon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MEMORY TIMELINE ========== -->
+  <section id="timeline" class="section">
+    <div class="section-inner">
+      <span class="section-eyebrow">Our Story</span>
+      <h2 class="section-title">A Timeline of Memories</h2>
+      <p class="section-sub">Every year, a new chapter.</p>
+    </div>
+    <div class="timeline-track">
+      <!--
+        ✏️ EDIT: Update the years and memories below to match your own.
+        Add or remove <div class="timeline-entry"> blocks as needed.
+      -->
+      <div class="timeline-entry reveal-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card glass-card">
+          <span class="tl-year">The Beginning</span>
+          <h3>Where It All Started</h3>
+          <p>The day you became my dad was the day my world gained its brightest light. I may not remember it, but you shaped everything that came after.</p>
+        </div>
+      </div>
+      <div class="timeline-entry reveal-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card glass-card">
+          <span class="tl-year">Childhood</span>
+          <h3>The Adventures Begin</h3>
+          <p>Saturday mornings, bedtime stories, teaching me to ride a bike — you turned ordinary days into extraordinary memories.</p>
+        </div>
+      </div>
+      <div class="timeline-entry reveal-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card glass-card">
+          <span class="tl-year">Growing Up</span>
+          <h3>Lessons That Lasted</h3>
+          <p>You taught me honesty, hard work, and humility. Those quiet conversations shaped my character more than anything else ever could.</p>
+        </div>
+      </div>
+      <div class="timeline-entry reveal-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card glass-card">
+          <span class="tl-year">Milestones</span>
+          <h3>Proud Moments Shared</h3>
+          <p>At every milestone — graduation, achievements, life's big leaps — you were there, beaming with quiet pride. That look on your face is everything.</p>
+        </div>
+      </div>
+      <div class="timeline-entry reveal-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card glass-card">
+          <span class="tl-year">Today</span>
+          <h3>Here & Now</h3>
+          <p>Today I look at you and see not just my father, but my hero, my friend, and the reason I believe in goodness. Happy Father's Day, Dad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SURPRISE SECTION ========== -->
+  <section id="surpriseSection" class="section">
+    <div class="section-inner surprise-inner">
+      <span class="section-eyebrow">One Last Thing…</span>
+      <h2 class="section-title">Dad, This One's For You</h2>
+      <p class="section-sub">Press the button when you're ready. 💛</p>
+      <button id="surpriseBtn" class="btn-primary pulse-btn">
+        <span>✉️ A Special Message for Dad</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========== MODAL: Special Message ========== -->
+  <div id="surpriseModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box glass-card" role="dialog" aria-modal="true" aria-label="Special message for Dad">
+      <button class="modal-close" id="modalClose" aria-label="Close message">✕</button>
+      <div id="fireworksCanvas" class="fireworks-canvas"></div>
+      <div class="modal-hearts" id="modalHearts"></div>
+      <div class="modal-content">
+        <h2 class="modal-title">Dear Dad,</h2>
+        <p id="modalText" class="modal-message"></p>
+        <!--
+          ✏️ EDIT: Change the special message in script.js → specialMessage variable
+        -->
+        <div class="modal-signature">With all my love ❤️</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="footer">
+    <div class="footer-hearts">❤️ Made with love ❤️</div>
+    <p class="footer-text">Happy Father's Day — Today and every day.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
